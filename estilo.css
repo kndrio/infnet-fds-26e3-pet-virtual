@@ -270,3 +270,49 @@ button:focus-visible {
   padding: 7px 11px;
   font-size: 14px;
 }
+/* ---------- Aula 15: animations ---------- */
+.pet {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pet:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+button {
+  transition: transform 0.1s ease;
+}
+button:active {
+  transform: scale(0.94);
+}
+
+
+@keyframes pulo {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-18px); }
+  70%  { transform: translateY(0); }
+  85%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.avatar.pulo   { animation: pulo 0.6s ease-out; }
+.avatar.tremer { animation: tremer 0.4s ease-in-out; }
+
+.flutuante {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  font-size: 28px;
+  pointer-events: none; /* não atrapalha cliques */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet, button { transition: none; }
+  .avatar.pulo, .avatar.tremer { animation: none; }
+}

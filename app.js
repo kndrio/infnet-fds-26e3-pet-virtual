@@ -70,6 +70,7 @@ function criarBotao(acao, rotulo, pet) {
 function criarCartao(pet) {
   const cartao = document.createElement("article");
   cartao.className = "pet";
+  cartao.dataset.id = pet.id;
 
   const avatar = document.createElement("div");
   avatar.className = "avatar";
@@ -143,6 +144,8 @@ function renderizarPets(pets) {
  */
 function executarAcao(evento, pet, acao) {
   let resposta;
+  let antes = {fome: pet.fome, energia: pet.energia, felicidade: pet.felicidade};
+
 
   if (acao === "alimentar") {
     resposta = pet.alimentar();
@@ -156,6 +159,7 @@ function executarAcao(evento, pet, acao) {
 
   registrar(evento, pet.nome + " " + acao + "()", resposta);
   renderizarPets(pets);
+  animarAcao(pet, acao, antes)
 }
 
 formAdocao.addEventListener("submit", function (evento) {
@@ -202,3 +206,90 @@ galeria.addEventListener("click", function (evento) {
 });
 
 renderizarPets(pets);
+
+
+
+// ============================================================
+// JS ANIMAÇáO NATIVA
+//=============================================================
+
+const EMOJIS = { alimentar: "🍖", brincar: "⚽", dormir: "💤" };
+
+const semMovimento = false;///window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function animarComClasse(elemento, classe) {
+  elemento.classList.add(classe);
+  elemento.addEventListener(
+    "animationend",
+    function () {
+      elemento.classList.remove(classe); // limpa para poder repetir depois
+    },
+    { once: true }
+  );
+}
+
+function soltarEmoji(cartao, emoji) {
+  const bolha = document.createElement("span");
+  bolha.className = "flutuante";
+  bolha.textContent = emoji;
+  cartao.appendChild(bolha);
+
+  const animacao = bolha.animate(
+    [
+      { transform: "translate(-50%, 0) scale(1)", opacity: 1 },
+      { transform: "translate(-50%, -90px) scale(1.4)", opacity: 0 },
+    ],
+    { duration: 900, easing: "ease-out" }
+  );
+  animacao.onfinish = function () {
+    bolha.remove(); // terminou: tira o emoji da página
+  };
+}
+
+function animarBarra(barra, numero, de, ate, duracao) {
+  const inicio = performance.now();
+
+  function passo(agora) {
+    const t = Math.min(1, (agora - inicio) / duracao); // 0 → 1
+    const valor = Math.round(de + (ate - de) * t);
+    barra.value = valor;
+    numero.textContent = valor;
+    if (t < 1) {
+      requestAnimationFrame(passo); // pede o próximo quadro
+    }
+  }
+
+  requestAnimationFrame(passo);
+}
+
+
+function animarAcao(pet, acao, antes) {
+  if (semMovimento) {
+    return;
+  }
+
+  const cartao = galeria.querySelector('article[data-id="' + pet.id + '"]');
+  if (!cartao) {
+    return; // cartão não está na página (ex.: re-renderizado ou id não encontrado)
+  }
+  const avatar = cartao.querySelector(".avatar");
+
+  const mudou =
+    antes.fome !== pet.fome ||
+    antes.energia !== pet.energia ||
+    antes.felicidade !== pet.felicidade;
+
+  if (!mudou) {
+    animarComClasse(avatar, "tremer"); // o pet recusou: balança a cabeça
+    return;
+  }
+
+  animarComClasse(avatar, "pulo");
+  soltarEmoji(cartao, EMOJIS[acao]);
+
+  ["fome", "energia", "felicidade"].forEach(function (propriedade) {
+    const barra = cartao.querySelector("progress." + propriedade);
+    const numero = barra.nextElementSibling;
+    animarBarra(barra, numero, antes[propriedade], pet[propriedade], 500);
+  });
+}
