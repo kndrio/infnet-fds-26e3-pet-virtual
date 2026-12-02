@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Virtual — Aula 13</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Pet Virtual</h1>
+      <p>Etapa 8 · Design Orientado a Objeto</p>
+    </header>
+
+    <section class="adocao">
+      <form id="formAdocao">
+        <label for="nomeNovoPet">Nome do Pet</label>
+        <input type="text" id="nomeNovoPet" placeholder="Pet" />
+        <button type="submit">Adotar</button>
+      </form>
+      <p class="aviso" id="aviso"></p>
+    </section>
+
+    <main class="palco">
+      <section class="galeria" id="galeriaPets"></section>
+
+      <!-- O REGISTRO: cada clique deixa uma linha aqui (evento → método → resultado) -->
+      <aside class="registro">
+        <h2>O que aconteceu</h2>
+        <ol id="registro"></ol>
+      </aside>
+    </main>
+
+    <!-- A ORDEM IMPORTA:
+       1) pet.js  = o MOLDE (class Pet). Não mexe na página.
+       2) app.js  = a INTERFACE. Usa o molde, desenha na página e ouve os cliques. -->
+    <script src="pet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

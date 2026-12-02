@@ -1,0 +1,272 @@
+/* ============================================================
+   ESTILO.CSS — Pet Virtual (Etapa 8)
+*/
+
+:root {
+  --fundo: #eef3f1;
+  --cartao: #ffffff;
+  --texto: #1f2a27;
+  --suave: #5e6b67;
+  --linha: #d5dfdb;
+  --acento: #2f7d6d;
+  --acento-escuro: #1f5c50;
+  --fome: #d9822b;
+  --energia: #3a7bd5;
+  --felicidade: #c2477a;
+  --raio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  padding: 24px 16px 8px;
+  text-align: center;
+}
+.topo h1 {
+  margin: 0;
+  font-size: 32px;
+}
+.topo p {
+  margin: 4px 0 0;
+  color: var(--suave);
+}
+
+/* ---------- Palco: área principal + registro ao lado ---------- */
+.palco {
+  max-width: 980px;
+  margin: 16px auto 40px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .palco {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Cartão do pet ---------- */
+.pet {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  text-align: center;
+}
+.avatar {
+  font-size: 72px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.nome {
+  margin: 0;
+  font-size: 26px;
+}
+.humor {
+  margin: 4px 0 16px;
+  color: var(--suave);
+  font-style: italic;
+}
+
+/* Barras de estado: <progress> mostra o valor de 0 a 100 */
+.status {
+  margin: 0 auto 16px;
+  max-width: 360px;
+  text-align: left;
+}
+.linha-status {
+  display: grid;
+  grid-template-columns: 90px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.linha-status dt {
+  font-weight: 600;
+}
+.linha-status dd {
+  margin: 0;
+  display: contents;
+}
+.linha-status span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+progress {
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 6px;
+  background: var(--linha);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--linha);
+  border-radius: 6px;
+}
+progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: var(--acento);
+}
+progress::-moz-progress-bar {
+  border-radius: 6px;
+  background: var(--acento);
+}
+
+progress.fome::-webkit-progress-value {
+  background: var(--fome);
+}
+progress.fome::-moz-progress-bar {
+  background: var(--fome);
+}
+progress.energia::-webkit-progress-value {
+  background: var(--energia);
+}
+progress.energia::-moz-progress-bar {
+  background: var(--energia);
+}
+progress.felicidade::-webkit-progress-value {
+  background: var(--felicidade);
+}
+progress.felicidade::-moz-progress-bar {
+  background: var(--felicidade);
+}
+
+/* ---------- Botões de ação ---------- */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--acento-escuro);
+}
+button:focus-visible {
+  outline: 3px solid var(--energia);
+  outline-offset: 2px;
+}
+
+.mensagem {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+
+/* ---------- Registro: a "linha do tempo" dos eventos ---------- */
+.registro {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  padding: 16px 18px;
+}
+.registro h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.registro ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.registro li {
+  margin-bottom: 6px;
+}
+.registro code {
+  background: var(--fundo);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.contador {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--suave);
+}
+.contador strong {
+  color: var(--texto);
+}
+
+/* ---------- Aula 14: formulário de adoção + galeria de pets ---------- */
+.adocao {
+  max-width: 980px;
+  margin: 8px auto 0;
+  padding: 0 16px;
+}
+.adocao form {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.adocao label {
+  font-weight: 600;
+}
+.adocao input {
+  flex: 1 1 200px;
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+}
+.aviso {
+  color: #b23b3b;
+  font-weight: 600;
+  margin: 8px 0 0;
+  min-height: 1.4em;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.galeria .pet {
+  padding: 18px;
+}
+.galeria .avatar {
+  font-size: 48px;
+}
+.galeria .nome {
+  font-size: 20px;
+}
+.galeria .linha-status {
+  grid-template-columns: 74px 1fr 30px;
+  font-size: 14px;
+}
+.galeria button {
+  padding: 7px 11px;
+  font-size: 14px;
+}
